@@ -11,13 +11,13 @@ import {
   FaFigma,
   FaProjectDiagram,
   FaLaptopCode,
-} from "react-icons/fa/index.js";
+  FaPencilRuler,
+} from "react-icons/fa";
 import {
-  SiAdobexd,
-  SiAdobephotoshop,
+  SiPhotopea,
   SiPostgresql,
   SiGo,
-} from "react-icons/si/index.js";
+} from "react-icons/si";
 
 //  about data
 export const aboutData = [
@@ -44,8 +44,8 @@ export const aboutData = [
         title: "Authentication & Architecture",
         icons: [
           <FaFigma key="figma" />,
-          <SiAdobexd key="adobexd" />,
-          <SiAdobephotoshop key="adob" />,
+          <FaPencilRuler key="penruler" />,
+          <SiPhotopea key="photopea" />,
           <FaChartLine key="chartjs" />,
         ],
       },
@@ -53,8 +53,8 @@ export const aboutData = [
         title: "UI/UX Design",
         icons: [
           <FaFigma key="figma" />,
-          <SiAdobexd key="adobexd" />,
-          <SiAdobephotoshop key="adob" />,
+          <FaPencilRuler key="penruler" />,
+          <SiPhotopea key="photopea" />,
           <FaChartLine key="chartjs" />,
         ],
       },

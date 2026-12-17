@@ -9,7 +9,7 @@ import {
   RxArrowTopRight,
   RxAccessibility
 } from 'react-icons/rx';
-import { FreeMode, Pagination } from 'swiper';
+import { FreeMode, Pagination } from 'swiper/modules';
 
 export const serviceData = [
   {

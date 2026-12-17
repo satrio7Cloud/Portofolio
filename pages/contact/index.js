@@ -1,4 +1,4 @@
-import { BsArrowRight } from "react-icons/bs/index.js";
+import { BsArrowRight } from "react-icons/bs";
 import { motion } from "framer-motion";
 import { fadeIn } from "../../variants";
 
@@ -33,7 +33,7 @@ const Contact = () => {
             initial="hidden"
             animate="show"
             exit="hidden"
-            action="https://formspree.io/f/mpwdlrdq" // Ganti dengan Formspree form ID Anda
+            action="https://formspree.io/f/mpwdlrdq"
             method="POST"
             className="flex-1 flex flex-col gap-6 w-full mx-auto"
           >

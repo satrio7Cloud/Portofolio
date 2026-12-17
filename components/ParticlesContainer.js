@@ -1,20 +1,22 @@
-import { Particles } from 'react-tsparticles';
-import { loadFull } from 'tsparticles';
+// @tsparticles/react v4: engine setup moved from the old init/loaded props
+// to <ParticlesProvider init={...}>; children render once the engine is ready.
+// Slim bundle: everything used here (links, collisions, repulse, circle) is
+// included, without the emitters/absorbers/etc. plugins this config never uses.
+import { Particles, ParticlesProvider } from '@tsparticles/react';
+import { loadSlim } from '@tsparticles/slim';
 import React, { useCallback } from 'react';
 
 const ParticlesContainer = () => {
-  // init
+  // init (useCallback keeps the reference stable, as the provider requires)
   const particlesInit = useCallback(async (engine) => {
-    await loadFull(engine);
+    await loadSlim(engine);
   }, []);
 
-  const particlesLoaded = useCallback(async () => {}, []);
-  
-  return <Particles 
+  return (
+  <ParticlesProvider init={particlesInit}>
+  <Particles
   className='w-full h-full absolute translate-z-0'
-  id='tsparticles' 
-  init={particlesInit} 
-  loaded={particlesLoaded} 
+  id='tsparticles'
   options={{
     fullScreen: { enable: false },
     background: {
@@ -22,7 +24,9 @@ const ParticlesContainer = () => {
         value: ''
       },
     },
-    fpsLimit: 120,
+    // 60 is enough for 60Hz displays; 120 doubled the per-frame particle
+    // physics cost and competed with click/transition animations.
+    fpsLimit: 60,
     interactivity: {
       events: {
         onClick: {
@@ -87,8 +91,10 @@ const ParticlesContainer = () => {
       },
     },
     detectRetina: true
-  }} 
+  }}
   />
+  </ParticlesProvider>
+  );
 };
 
 export default ParticlesContainer;

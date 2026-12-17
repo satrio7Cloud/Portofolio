@@ -32,7 +32,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 // import require modules 
-import { Navigation, Pagination } from 'swiper';
+import { Navigation, Pagination } from 'swiper/modules';
 
 // icon
 import { FaQuoteLeft } from 'react-icons/fa'

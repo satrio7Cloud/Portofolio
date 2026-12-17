@@ -12,7 +12,7 @@ const Header = () => {
   return (
     <>
       <Head>
-        <title>MyPortofolio</title>
+        <title>Satrio | TIo</title>
       </Head>
       <header className="absolute z-30 w-full flex items-center px-16 xl:px-0 xl:h-[120px]">
         <div className="container mx-auto ">

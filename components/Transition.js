@@ -28,7 +28,7 @@ const Transition = () => {
           animate="animate"
           exit="exit"
           transition={{
-            duration: 0.6,
+            duration: 0.35,
             ease: 'easeInOut',
           }}
         />
