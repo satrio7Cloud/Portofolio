@@ -32,18 +32,23 @@
       >
         {/* inner */}
         <div
-          className="flex w-full xl:flex-col items-center justify-between xl:justify-center 
-      gap-y-10 px-4 md:px-40 xl:px-0 h-[80px] xl:h-max py-8 bg-white/10 backdrop-blur-sm text-3xl xl:text-xl xl:rounded-full"
+          className="flex w-full xl:flex-col items-center justify-between xl:justify-center
+      gap-y-10 px-4 md:px-40 xl:px-0 h-16 xl:h-max py-2 xl:py-8 bg-white/10 backdrop-blur-sm text-2xl xl:text-xl border-t border-white/10 xl:border-0 xl:rounded-full"
         >
           {navData.map((link, Index) => {
+            const isActive = link.path === pathname;
             return (
               <Link
                 className={`${
-                  link.path === pathname && "text-accent"
-                } relative flex items-center group hover:text-accent transition-all duration-300`}
+                  isActive && "text-accent"
+                } relative flex items-center group hover:text-accent transition-all duration-300 p-2.5 xl:p-0`}
                 href={link.path}
                 key={Index}
               >
+                {/* active indicator line (mobile bottom bar only) */}
+                {isActive && (
+                  <span className="absolute -top-[10px] left-1/2 h-[3px] w-12 -translate-x-1/2 rounded-full bg-accent xl:hidden" />
+                )}
                 {/* tooltip */}
                 <div className="absolute pr-14 right-0 hidden xl:group-hover:flex">
                   <div className="bg-white relative flex text-primary items-center p-[6px] rounded-[3px]">

@@ -13,8 +13,8 @@ const Contact = () => {
   };
 
   return (
-    <div className="h-full bg-primary/30 ">
-      <div className="container mx-auto py-32 text-center xl:text-left flex items-center justify-center h-full">
+    <div className="min-h-full bg-primary/30 ">
+      <div className="container mx-auto pt-24 pb-20 xl:py-32 text-center xl:text-left flex items-center justify-center min-h-full">
         {/* text & form */}
         <div className="flex flex-col w-full max-w-[700px]">
           {/* text */}
@@ -23,7 +23,7 @@ const Contact = () => {
             initial="hidden"
             animate="show"
             exit="hidden"
-            className="h2 text-center mb-12"
+            className="h2 text-center mb-6 xl:mb-12"
           >
             Lets <span className="text-accent">connect.</span>
           </motion.h2>
@@ -35,10 +35,10 @@ const Contact = () => {
             exit="hidden"
             action="https://formspree.io/f/mpwdlrdq"
             method="POST"
-            className="flex-1 flex flex-col gap-6 w-full mx-auto"
+            className="flex-1 flex flex-col gap-4 xl:gap-6 w-full mx-auto"
           >
             {/* input group */}
-            <div className="flex gap-x-6 w-full">
+            <div className="flex flex-col gap-6 sm:flex-row w-full">
               <input
                 type="text"
                 name="name"

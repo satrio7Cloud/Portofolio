@@ -6,7 +6,10 @@ import { Particles, ParticlesProvider } from '@tsparticles/react';
 import { loadSlim } from '@tsparticles/slim';
 import React, { useCallback } from 'react';
 
-const ParticlesContainer = () => {
+// variant "banner": tuned for the small mobile hero (the page density
+// defaults would spawn only ~2 particles at banner size in tsparticles v4,
+// where density is width/height based instead of the old `area`).
+const ParticlesContainer = ({ variant = 'page' }) => {
   // init (useCallback keeps the reference stable, as the provider requires)
   const particlesInit = useCallback(async (engine) => {
     await loadSlim(engine);
@@ -73,13 +76,15 @@ const ParticlesContainer = () => {
         speed: 1,
         straight: false
       },
-      number: {
-        density: {
-          enable: true,
-          area: 800
-        },
-        value: 80
-      },
+      number: variant === 'banner'
+        ? { density: { enable: true, width: 400, height: 400 }, value: 60 }
+        : {
+            density: {
+              enable: true,
+              area: 800
+            },
+            value: 80
+          },
       opacity: {
         value: 0.5,
       },
