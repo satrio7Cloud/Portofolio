@@ -1,20 +1,14 @@
 import { BsArrowRight } from "react-icons/bs";
 import { motion } from "framer-motion";
 import { fadeIn } from "../../variants";
+import Blub from "../../components/Bulb";
+import Circles from "../../components/Circles";
 
 const Contact = () => {
-  const handleWhatsAppClick = () => {
-    const phoneNumber = "6285156419062";
-    const message = "Halo! Saya ingin berbicara dengan Anda.";
-    const url = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(url, "_blank");
-  };
-
   return (
-    <div className="min-h-full bg-primary/30 ">
-      <div className="container mx-auto pt-24 pb-20 xl:py-32 text-center xl:text-left flex items-center justify-center min-h-full">
+    <div className="relative min-h-full bg-primary/30">
+      <Circles />
+      <div className="relative z-20 container mx-auto pt-24 pb-20 xl:py-32 text-center xl:text-left flex items-center justify-center min-h-full">
         {/* text & form */}
         <div className="flex flex-col w-full max-w-[700px]">
           {/* text */}
@@ -23,10 +17,27 @@ const Contact = () => {
             initial="hidden"
             animate="show"
             exit="hidden"
-            className="h2 text-center mb-6 xl:mb-12"
+            className="h2 text-center mb-2 xl:mb-4"
           >
-            Lets <span className="text-accent">connect.</span>
+            Let&apos;s <span className="text-accent">connect.</span>
           </motion.h2>
+          <motion.p
+            variants={fadeIn("up", 0.3)}
+            initial="hidden"
+            animate="show"
+            exit="hidden"
+            className="mx-auto mb-5 max-w-[420px] text-center text-[13px] text-white/60 sm:text-sm xl:mb-8"
+          >
+            Based in Depok, Indonesia. Open to backend and software engineering
+            opportunities — reach me at{" "}
+            <a
+              href="mailto:satriomozza@gmail.com"
+              className="text-accent hover:underline"
+            >
+              satriomozza@gmail.com
+            </a>
+            .
+          </motion.p>
           {/* form */}
           <motion.form
             variants={fadeIn("up", 0.4)}
@@ -86,6 +97,7 @@ const Contact = () => {
           </motion.form>
         </div>
       </div>
+      <Blub />
     </div>
   );
 };
